@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKS by Atif Abbas | Ladies Clothing, Bridal & Wedding Wear – Srinagar</title>
+  <meta name="description" content="AKS by Atif Abbas – ladies clothing store at Fairdeal Shopping Complex, Srinagar. Bridal lehengas, wedding wear, silk, cotton, suits and casual wear.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <span>✦ Bridal & Wedding Collection Now In Store ✦</span>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">AKS</span>
+        <span class="logo-sub">by Atif Abbas</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#collections">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="container hero-inner">
+      <p class="eyebrow">Srinagar, Kashmir</p>
+      <h1>Elegance for<br><em>every occasion</em></h1>
+      <p class="hero-text">Bridal lehengas, wedding wear, silk, cotton, designer suits, Kashmiri shawls and everyday casuals — all under one roof at <strong>AKS by Atif Abbas</strong>.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn btn-gold">Shop Collection</a>
+        <a href="#visit" class="btn btn-outline">Visit Our Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features strip ===== -->
+  <section class="features">
+    <div class="container features-grid">
+      <div><strong>Bridal Specialists</strong><span>Custom fittings available</span></div>
+      <div><strong>All Types of Clothing</strong><span>Bridal to everyday wear</span></div>
+      <div><strong>Order on WhatsApp</strong><span>Quick & easy</span></div>
+      <div><strong>Visit In Store</strong><span>Fairdeal Shopping Complex</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Collections ===== -->
+  <section class="section" id="collections">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our Collections</p>
+        <h2>Shop by Category</h2>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Shop ===== -->
+  <section class="section section-alt" id="shop">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Handpicked For You</p>
+        <h2>Our Products</h2>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="filters"></div>
+        <div class="shop-controls">
+          <input type="search" id="search" placeholder="Search products…" aria-label="Search products">
+          <select id="sort" aria-label="Sort products">
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty" id="emptyMsg" hidden>No products found.</p>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-art">
+        <div class="about-frame"><span>AKS</span></div>
+      </div>
+      <div>
+        <p class="eyebrow">About Us</p>
+        <h2>Welcome to AKS by Atif Abbas</h2>
+        <p>We are a ladies clothing store in the heart of Srinagar, offering a carefully chosen range of bridal wear, wedding lehengas, silk and cotton suits, sarees and everyday casual wear.</p>
+        <p>Whether you are dressing for your wedding day, a family function or simply everyday comfort, our team will help you find the perfect outfit — with fittings and personal guidance in store.</p>
+        <ul class="ticks">
+          <li>Bridal & wedding lehengas</li>
+          <li>Silk, cotton & designer suits</li>
+          <li>Sarees, kurtis & casual wear</li>
+          <li>Pashmina & Kashmiri shawls</li>
+          <li>Personal styling help in store</li>
+          <li>Bridal fittings available</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Visit ===== -->
+  <section class="section section-dark" id="visit">
+    <div class="container visit-grid">
+      <div>
+        <p class="eyebrow">Visit Us</p>
+        <h2>Come see the collection</h2>
+        <div class="info">
+          <p><span>Address</span><strong data-shop="address"></strong></p>
+          <p><span>Timings</span><strong data-shop="hours"></strong></p>
+          <p><span>Phone / WhatsApp</span><a data-shop="phone" id="phoneLink"></a></p>
+          <p><span>Instagram</span><a id="instaLink" target="_blank" rel="noopener"></a></p>
+          <p><span>Facebook</span><a id="fbLink" target="_blank" rel="noopener"></a></p>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn btn-gold" id="waLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Fairdeal+Shopping+Complex+Srinagar">Get Directions</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map to AKS by Atif Abbas"
+          src="https://maps.google.com/maps?q=Fairdeal%20Shopping%20Complex%20Srinagar&z=15&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo logo-footer"><span class="logo-mark">AKS</span><span class="logo-sub">by Atif Abbas</span></div>
+        <p data-shop="tagline"></p>
+        <p class="socials"><a id="instaFoot" target="_blank" rel="noopener">Instagram</a> · <a id="fbFoot" target="_blank" rel="noopener">Facebook</a> · <a id="waFoot" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+      <p class="copy">© <span id="year"></span> AKS by Atif Abbas. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Cart drawer ===== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your Bag</h3>
+      <button class="close" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button class="btn btn-gold btn-block" id="checkoutBtn">Order on WhatsApp</button>
+      <p class="cart-note">Your order is sent to us on WhatsApp. We'll confirm size, colour & availability.</p>
+    </div>
+  </aside>
+
+  <!-- ===== Product modal ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
