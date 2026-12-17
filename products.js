@@ -11,7 +11,7 @@
 
 const SHOP = {
   name: "AKS by Atif Abbas",
-  logo: "",                          // your logo, e.g. "images/logo.png" (leave "" to show the text logo)
+  logo: "",                          // your logo, e.g. "logo.png" (leave "" to show the text logo)
   tagline: "Bridal • Wedding • Silk • Cotton • Casual • Shawls",
   address: "Fairdeal Shopping Complex, Srinagar, Jammu & Kashmir",
   phone: "+91 78897 16422",          // shop number shown on the website
@@ -25,7 +25,7 @@ const SHOP = {
 
   /* Paste your Google Sheet "Publish to web" CSV link between the quotes.
      It looks like: https://docs.google.com/spreadsheets/d/e/2PACX-..../pub?output=csv */
-  sheetLink: ""
+  sheetLink: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTJ5Fy1TZ_0GiSBrJZliIsLtpGTjNyHVN78aCPOQIJRt3RwbRVlVLNxYIbHqHdETitTgiZVfSgxJIpj/pub?gid=0&single=true&output=csv"
 };
 
 /* Categories shown on the website (filter buttons + category cards) */
