@@ -1,6 +1,6 @@
 /* AKS by Atif Abbas — website logic.
    You normally don't need to edit this file.
-   Products come from the Google Sheet (see sheetLink in js/products.js). */
+   Products come from the Google Sheet (see sheetLink in products.js). */
 
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -66,6 +66,16 @@
     }
     return [link, ""];
   }
+  // Turn a Google Drive or YouTube video link into a playable link.
+  function videoLink(link) {
+    link = (link || "").trim();
+    if (!link) return "";
+    const yt = link.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/);
+    if (yt && /youtu/.test(link)) return "https://www.youtube.com/embed/" + yt[1];
+    const d = link.match(/\/d\/([\w-]{20,})/) || link.match(/[?&]id=([\w-]{20,})/);
+    if (d) return "https://drive.google.com/file/d/" + d[1] + "/preview";
+    return "";
+  }
   function matchCategory(text) {
     const t = (text || "").trim().toLowerCase();
     if (!t) return "other";
@@ -82,7 +92,7 @@
     const col = (...names) => head.findIndex((h) => names.some((n) => h.includes(n)));
     const C = {
       name: col("name"), price: col("price"), old: col("old", "mrp", "original"),
-      section: col("section", "category"), tag: col("tag", "label"), photo: col("photo", "image", "picture"),
+      section: col("section", "category"), tag: col("tag", "label"), video: col("video"),
       desc: col("desc", "detail"), sold: col("sold")
     };
     if (C.old === C.price) C.old = -1;
@@ -90,6 +100,8 @@
     const plain = head.findIndex((h) => h === "price");
     if (plain >= 0) C.price = plain;
     const get = (r, i) => (i >= 0 ? (r[i] || "").trim() : "");
+    // every column whose heading has "photo" (Photo, Photo 2, Photo 3 ...)
+    const photoCols = head.map((h, i) => (/photo|image|picture/.test(h) ? i : -1)).filter((i) => i >= 0);
     const used = {};
     return rows.slice(1)
       .filter((r) => get(r, C.name))
@@ -97,9 +109,14 @@
         const name = get(r, C.name);
         let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += "-" + used[id];
-        const [image, altImage] = photoLinks(get(r, C.photo));
+        const gallery = photoCols
+          .flatMap((i) => get(r, i).split(/[\s,]+/))
+          .filter((l) => l.trim())
+          .map(photoLinks)
+          .filter((pl) => pl[0]);
+        const [image, altImage] = gallery[0] || ["", ""];
         return {
-          id, name, image, altImage,
+          id, name, image, altImage, gallery, video: videoLink(get(r, C.video)),
           price: num(get(r, C.price)), oldPrice: num(get(r, C.old)),
           category: matchCategory(get(r, C.section)),
           tag: get(r, C.tag), description: get(r, C.desc), soldOut: yes(get(r, C.sold))
@@ -194,6 +211,7 @@
         <div class="product-img" data-view="${p.id}">
           ${p.soldOut ? `<span class="tag sale">Sold Out</span>` : p.tag ? `<span class="tag ${p.tag.toLowerCase() === "sale" ? "sale" : ""}">${esc(p.tag)}</span>` : ""}
           ${imageHTML(p)}
+          ${(p.gallery || []).length > 1 || p.video ? `<span class="more">${(p.gallery || []).length > 1 ? "📷 " + p.gallery.length : ""}${(p.gallery || []).length > 1 && p.video ? " · " : ""}${p.video ? "▶ Video" : ""}</span>` : ""}
         </div>
         <div class="product-info">
           <span class="product-cat">${esc(catName(p.category))}</span>
@@ -217,7 +235,12 @@
     const p = ITEMS.find((x) => x.id === id);
     if (!p) return;
     $("#modalBody").innerHTML = `
-      <div class="modal-img">${imageHTML(p, p.name)}</div>
+      <div class="modal-gallery">
+        <div class="modal-img" id="modalMain">${imageHTML(p, p.name)}</div>
+        ${(p.gallery || []).length > 1 || p.video ? `<div class="thumbs">${(p.gallery || []).map((g, i) =>
+          `<button class="thumb${i === 0 ? " active" : ""}" data-i="${i}"><img src="${esc(g[0])}" alt="Photo ${i + 1}"></button>`).join("")}${p.video
+          ? `<button class="thumb thumb-video" data-video="1">▶<br><small>Video</small></button>` : ""}</div>` : ""}
+      </div>
       <div class="modal-info">
         <span class="product-cat">${esc(catName(p.category))}</span>
         <h3>${esc(p.name)}</h3>
@@ -229,10 +252,20 @@
            href="${waBase}?text=${encodeURIComponent("Hello, I'm interested in: " + p.name + (p.price ? " (" + money(p.price) + ")" : ""))}">Ask on WhatsApp</a>
       </div>`;
     $("#modal").hidden = false;
+    document.querySelectorAll(".thumb").forEach((b) => (b.onclick = () => {
+      if (b.dataset.video) {
+        $("#modalMain").innerHTML = `<iframe class="modal-video" src="${esc(p.video)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        const g = p.gallery[+b.dataset.i];
+        $("#modalMain").innerHTML = imageHTML({ ...p, image: g[0], altImage: g[1] }, p.name);
+      }
+      document.querySelectorAll(".thumb").forEach((x) => x.classList.toggle("active", x === b));
+    }));
     if (!p.soldOut) $("#modalAdd").onclick = () => { addToCart(p.id); $("#modal").hidden = true; openCart(); };
   }
-  $("#closeModal").onclick = () => ($("#modal").hidden = true);
-  $("#modal").onclick = (e) => { if (e.target.id === "modal") $("#modal").hidden = true; };
+  function closeModal() { $("#modal").hidden = true; $("#modalBody").innerHTML = ""; }
+  $("#closeModal").onclick = closeModal;
+  $("#modal").onclick = (e) => { if (e.target.id === "modal") closeModal(); };
 
   /* ---------- Cart ---------- */
   let cart = {};
@@ -287,7 +320,7 @@
   let tt;
   function toast(m) { t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1500); }
 
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCart(); $("#modal").hidden = true; } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCart(); closeModal(); } });
 
   /* ---------- Start ---------- */
   $("#productGrid").innerHTML = `<p class="empty" style="grid-column:1/-1">Loading collection…</p>`;
