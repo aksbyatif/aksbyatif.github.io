@@ -11,7 +11,7 @@
 
 const SHOP = {
   name: "AKS by Atif Abbas",
-  logo: "",                          // your logo, e.g. "logo.png" (leave "" to show the text logo)
+  logo: "logo.png",                  // your logo file (leave "" to show the text logo)
   tagline: "Bridal • Wedding • Silk • Cotton • Casual • Shawls",
   address: "Fairdeal Shopping Complex, Srinagar, Jammu & Kashmir",
   phone: "+91 78897 16422",          // shop number shown on the website

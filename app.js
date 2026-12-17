@@ -143,7 +143,9 @@
   /* ---------- Logo ---------- */
   if (SHOP.logo) {
     document.querySelectorAll(".logo").forEach((el) => {
-      el.innerHTML = `<img src="${esc(SHOP.logo)}" alt="${esc(SHOP.name)}" class="logo-img">`;
+      el.classList.add("has-img");
+      el.innerHTML = `<img src="${esc(SHOP.logo)}" alt="${esc(SHOP.name)} logo" class="logo-img">` +
+        `<span class="logo-text"><span class="logo-mark">AKS</span><span class="logo-sub">by Atif Abbas</span></span>`;
     });
   }
 
